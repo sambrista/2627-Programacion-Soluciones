@@ -18,7 +18,8 @@ public class Estudiante {
 
     /**
      * CONSTRUCTOR CON DOS PARAMETROS
-     * @param dni : Identificador único del estudiante
+     *
+     * @param dni    : Identificador único del estudiante
      * @param nombre : Nombre del estudiante
      */
     public Estudiante(String dni, String nombre) {
@@ -29,11 +30,12 @@ public class Estudiante {
 
     /**
      * CONSTRUCTOR CON CINCO PARAMETROS (con todo el equipo)
-     * @param dni : Identificador único del estudiante
-     * @param nombre : Nombre del estudiante
+     *
+     * @param dni      : Identificador único del estudiante
+     * @param nombre   : Nombre del estudiante
      * @param telefono : Teléfono del estudiante
-     * @param email : Email del estudiante
-     * @param edad : Edad del estudiante
+     * @param email    : Email del estudiante
+     * @param edad     : Edad del estudiante
      */
     public Estudiante(String dni, String nombre, String telefono, String email, int edad) {
         this.dni = dni;
@@ -46,6 +48,7 @@ public class Estudiante {
 
     /**
      * Actualiza el DNI del estudiante
+     *
      * @param dni: Identificador único del estudiante para actualizar
      */
     public void setDni(String dni) {
@@ -94,21 +97,23 @@ public class Estudiante {
 
     /**
      * Devuelve una cadena con los datos del estudiante correctamente formateados
+     *
      * @return cadena con los datos del estudiante
      */
     public String toString() {
-        String cadena = "Nombre: " + this.nombre + "\n";
-        cadena = cadena + "DNI: " + this.dni + "\n";
-        cadena += "Telefono: " + this.telefono + "\n";
-        cadena += "Email: " + this.email + "\n";
-        cadena += "Edad: " + this.edad + "\n";
-        cadena += "NumeroSecreto: " + this.numSecreto + "\n";
+        String cadena = "Nombre: " + this.nombre + " | ";
+        cadena = cadena + "DNI: " + this.dni + " | ";
+        cadena += "Telefono: " + this.telefono + " | ";
+        cadena += "Email: " + this.email + " | ";
+        cadena += "Edad: " + this.edad + " | ";
+        cadena += "NumeroSecreto: " + this.numSecreto;
         return cadena;
     }
 
     /**
      * Compara dos objetos Estudiante mediante su DNI (dos estudiantes son iguales si tienen el mismo DNI)
-     * @param obj  la referencia del objeto con la que comparar
+     *
+     * @param obj la referencia del objeto con la que comparar
      * @return true si los dos objetos son iguales, false en caso contrario
      */
     public boolean equals(Object obj) {
