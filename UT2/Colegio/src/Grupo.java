@@ -1,8 +1,18 @@
+/**
+ * Representa un grupo de estudiantes con un nombre y una capacidad limitada.
+ */
 public class Grupo {
     private String nombre;
     private int capacidad;
     private Estudiante[] estudiantes;
 
+    /**
+     * Crea un grupo vacío con el nombre y la capacidad indicados.
+     *
+     * @param nombre nombre del grupo
+     * @param capacidad número máximo de estudiantes
+     * @throws NegativeArraySizeException si la capacidad es negativa
+     */
     public Grupo(String nombre, int capacidad) {
         this.nombre = nombre;
         this.capacidad = capacidad;
@@ -52,6 +62,12 @@ public class Grupo {
         return resultado;
     }
 
+    /**
+     * Sustituye un estudiante del grupo por la versión del estudiante recibida.
+     *
+     * @param estudianteActualizado estudiante con los datos actualizados
+     * @return {@code true} si se ha sustituido; {@code false} si no se ha encontrado
+     */
     public boolean actualizarEstudiante(Estudiante estudianteActualizado) {
         boolean actualizado = false;
         int posicion = buscarPosicionEstudiante(estudianteActualizado);
@@ -62,6 +78,11 @@ public class Grupo {
         return actualizado;
     }
 
+    /**
+     * Devuelve la representación textual del grupo.
+     *
+     * @return representación textual del grupo
+     */
     public String toString() {
         String cadena = "Grupo " + this.nombre + " (capacidad: " + this.capacidad + ")\n";
         for (int i = 0; i < this.estudiantes.length; i++) {
@@ -72,6 +93,12 @@ public class Grupo {
         return cadena;
     }
 
+    /**
+     * Elimina del grupo el estudiante recibido.
+     *
+     * @param estudianteABorrar estudiante que se desea eliminar
+     * @return {@code true} si se ha eliminado; {@code false} si no se ha encontrado
+     */
     public boolean borrarEstudiante(Estudiante estudianteABorrar) {
         boolean borrado = false;
         int posicion = buscarPosicionEstudiante(estudianteABorrar);
@@ -82,6 +109,12 @@ public class Grupo {
         return borrado;
     }
 
+    /**
+     * Busca la posición del estudiante recibido.
+     *
+     * @param estudianteABuscar estudiante que se desea buscar
+     * @return posición encontrada o {@code -1} si no existe
+     */
     private int buscarPosicionEstudiante(Estudiante estudianteABuscar) {
         int posicion = -1; // Posición inválida
         for (int i = 0; i < this.estudiantes.length && posicion == -1; i++) {
