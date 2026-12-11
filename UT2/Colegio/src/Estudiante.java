@@ -1,3 +1,6 @@
+/**
+ * Representa a un estudiante con sus datos personales y un número secreto aleatorio.
+ */
 public class Estudiante {
     //Atributos de la clase Estudiante
     private String dni;
@@ -10,14 +13,14 @@ public class Estudiante {
     //Comportamiento de la clase Estudiante
 
     /**
-     * CONSTRUCTOR POR DEFECTO, INICIALIZA EL NÚMERO SECRETO A UN VALOR ALEATORIO ENTRE 0 Y 10
+     * Constructor por defecto, inicializa el número secreto a un valor aleatorio entre 0 y 10
      */
     public Estudiante() {
         this.numSecreto = (int) (Math.random() * (10 + 1));
     }
 
     /**
-     * CONSTRUCTOR CON DOS PARAMETROS
+     * Constructor con dos parámetros
      *
      * @param dni    : Identificador único del estudiante
      * @param nombre : Nombre del estudiante
@@ -29,7 +32,7 @@ public class Estudiante {
     }
 
     /**
-     * CONSTRUCTOR CON CINCO PARAMETROS (con todo el equipo)
+     * Constructor con cinco parámetros (con todo el equipo)
      *
      * @param dni      : Identificador único del estudiante
      * @param nombre   : Nombre del estudiante
@@ -49,47 +52,92 @@ public class Estudiante {
     /**
      * Actualiza el DNI del estudiante
      *
-     * @param dni: Identificador único del estudiante para actualizar
+     * @param dni identificador único del estudiante para actualizar
      */
     public void setDni(String dni) {
         this.dni = dni;
     }
 
+    /**
+     * Actualiza el nombre del estudiante.
+     *
+     * @param nombre nuevo nombre
+     */
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
 
+    /**
+     * Actualiza el teléfono si no es nulo ni está vacío.
+     *
+     * @param telefono nuevo teléfono
+     */
     public void setTelefono(String telefono) {
         if (telefono != null && !telefono.isEmpty())
             this.telefono = telefono;
     }
 
+    /**
+     * Recibe un correo electrónico, pero actualmente no modifica el estudiante.
+     *
+     * @param email correo electrónico propuesto
+     */
     public void setEmail(String email) {
 
 
     }
 
+    /**
+     * Actualiza la edad si no es negativa.
+     *
+     * @param edad nueva edad
+     */
     public void setEdad(int edad) {
         if (edad >= 0)
             this.edad = edad;
     }
 
+    /**
+     * Devuelve el DNI del estudiante.
+     *
+     * @return DNI del estudiante
+     */
     public String getDni() {
         return this.dni;
     }
 
+    /**
+     * Devuelve el nombre del estudiante.
+     *
+     * @return nombre del estudiante
+     */
     public String getNombre() {
         return this.nombre;
     }
 
+    /**
+     * Devuelve el teléfono del estudiante.
+     *
+     * @return teléfono del estudiante
+     */
     public String getTelefono() {
         return this.telefono;
     }
 
+    /**
+     * Devuelve el correo electrónico del estudiante.
+     *
+     * @return correo electrónico del estudiante
+     */
     public String getEmail() {
         return this.email;
     }
 
+    /**
+     * Devuelve la edad del estudiante.
+     *
+     * @return edad del estudiante
+     */
     public int getEdad() {
         return this.edad;
     }
