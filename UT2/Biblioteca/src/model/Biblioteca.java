@@ -1,0 +1,48 @@
+package model;
+
+public class Biblioteca {
+    private String nombre;
+    private Libro[] libros;
+    private int numLibros;
+
+    public Biblioteca(String nombre, int capacidad) {
+        this.nombre = nombre;
+        this.libros = new Libro[capacidad];
+        this.numLibros = 0;
+    }
+
+    /**
+     * Busca un libro en el array libros a través de isbn
+     *
+     * @param isbnBuscado isbn del libro que estoy buscando en el array
+     * @return null si no existe el libro en el array, el objeto libro si SÍ existe el libro en el array
+     */
+    public Libro buscarLibro(String isbnBuscado) {
+        Libro encontrado = null;
+        for (int i = 0; i < libros.length && encontrado == null; i++) {
+            if (this.libros[i] != null && this.libros[i].getIsbn().equals(isbnBuscado)) {
+                encontrado = this.libros[i];
+            }
+        }
+        return encontrado;
+    }
+
+    /**
+     * Inserta un libro nuevo en el array de libros si no existe
+     * @param nuevoLibro el nuevo libro que se quiere insertar en el array de libros
+     * @return true si lo ha podido insertar, false si no
+     */
+    public boolean insertarLibro(Libro nuevoLibro) {
+        boolean insertado = false;
+        if (nuevoLibro != null && numLibros < libros.length && buscarLibro(nuevoLibro.getIsbn()) == null) {
+            for (int i = 0; i < libros.length && !insertado; i++) {
+                if (libros[i] == null) {
+                    libros[i] = nuevoLibro;
+                    numLibros++;
+                    insertado = true;
+                }
+            }
+        }
+        return insertado;
+    }
+}
