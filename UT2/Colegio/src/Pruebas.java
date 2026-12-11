@@ -93,6 +93,31 @@ public class Pruebas {
         } else {
             System.out.println("No se ha podido actualizar");
         }
+
+        Estudiante estudiantePedido = pideEstudiante();
+        g1.insertar(estudiantePedido);
+        System.out.println(g1);
+    }
+
+    private Estudiante pideEstudiante() {
+        Scanner sc = new Scanner(System.in);
+        String dni;
+        System.out.print("Introduce el dni del alumno: ");
+        dni = sc.nextLine();
+        String nombre;
+        System.out.print("Introduce el nombre del alumno: ");
+        nombre = sc.nextLine();
+        String email;
+        System.out.print("Introduce el email del alumno: ");
+        email = sc.nextLine();
+        String telefono;
+        System.out.print("Introduce el telefono del alumno: ");
+        telefono = sc.nextLine();
+        int edad;
+        System.out.print("Introduce la edad del alumno: ");
+        edad = sc.nextInt();
+        Estudiante estudiantePedido = new Estudiante(dni, nombre, email, telefono, edad);
+        return estudiantePedido;
     }
 
 }
