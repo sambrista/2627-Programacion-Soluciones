@@ -20,7 +20,7 @@ public class Guarida {
         boolean encontrado = false;
 
         for (int i = 0; i < this.dragones.length && !encontrado; i++) {
-            if (this.dragones[i].equals(dragonAEncontrar)) {
+            if (this.dragones[i] != null && this.dragones[i].equals(dragonAEncontrar)) {
                 encontrado = true;
             }
         }
@@ -28,16 +28,26 @@ public class Guarida {
         return encontrado;
     }
 
-    public boolean insertarDragon(Dragon dragon) {
+    public boolean insertarDragon(Dragon dragonNuevo) {
         boolean insertado = false;
-        if (!this.estaEnGuarida(dragon)) {
+        if (dragonNuevo != null && !this.estaEnGuarida(dragonNuevo)) {
             for (int i = 0; i < this.dragones.length && !insertado; i++) {
                 if (this.dragones[i] == null) {
-                    this.dragones[i] = dragon;
+                    this.dragones[i] = dragonNuevo;
                     insertado = true;
                 }
             }
         }
         return insertado;
+    }
+
+    public int getPlazasLibres() {
+        int contador = 0;
+        for (int i = 0; i < this.dragones.length; i++) {
+            if (this.dragones[i] == null) {
+                contador++;
+            }
+        }
+        return contador;
     }
 }
