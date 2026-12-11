@@ -28,17 +28,38 @@ public class Biblioteca {
     }
 
     /**
-     * Inserta un libro nuevo en el array de libros si no existe
-     * @param nuevoLibro el nuevo libro que se quiere insertar en el array de libros
+     * Busca la posición que ocupa un libro en el array.
+     *
+     * @param isbnBuscado ISBN del libro que se busca
+     * @return posición del libro, o -1 si no existe
+     */
+    private int buscarPosicionLibro(String isbnBuscado) {
+        int posicion = -1;
+
+        for (int i = 0; i < this.libros.length && posicion == -1; i++) {
+            if (this.libros[i] != null && this.libros[i].getIsbn().equals(isbnBuscado)) {
+                posicion = i;
+            }
+        }
+
+        return posicion;
+    }
+
+    /**
+     * Inserta un libro nuevo en la primera posición libre del array si no existe.
+     *
+     * @param nuevoLibro el nuevo libro que se quiere insertar
      * @return true si lo ha podido insertar, false si no
      */
     public boolean insertarLibro(Libro nuevoLibro) {
         boolean insertado = false;
-        if (nuevoLibro != null && numLibros < libros.length && buscarLibro(nuevoLibro.getIsbn()) == null) {
-            for (int i = 0; i < libros.length && !insertado; i++) {
-                if (libros[i] == null) {
-                    libros[i] = nuevoLibro;
-                    numLibros++;
+        if (nuevoLibro != null && nuevoLibro.getIsbn() != null
+                && this.numLibros < this.libros.length
+                && this.buscarLibro(nuevoLibro.getIsbn()) == null) {
+            for (int i = 0; i < this.libros.length && !insertado; i++) {
+                if (this.libros[i] == null) {
+                    this.libros[i] = nuevoLibro;
+                    this.numLibros++;
                     insertado = true;
                 }
             }
