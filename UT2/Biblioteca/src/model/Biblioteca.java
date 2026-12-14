@@ -56,7 +56,7 @@ public class Biblioteca {
         if (nuevoLibro != null && nuevoLibro.getIsbn() != null
                 && this.numLibros < this.libros.length
                 && this.buscarLibro(nuevoLibro.getIsbn()) == null) {
-            for (int i = 0; i < this.libros.length && !insertado; i++) {
+            for (int i = 0; i < this.libros.length ; i++) {
                 if (this.libros[i] == null) {
                     this.libros[i] = nuevoLibro;
                     this.numLibros++;
@@ -66,4 +66,46 @@ public class Biblioteca {
         }
         return insertado;
     }
+    /**
+     * Modifica los datos de un libro existente en el array.
+     *
+     * @param libroActualizado libro con los nuevos datos
+     * @return true si lo ha podido modificar, false si no
+     */
+    public boolean modificarLibro(Libro libroActualizado){
+        boolean modificado = false;
+
+        if(libroActualizado!=null){
+            int posicion = buscarPosicionLibro(libroActualizado.getIsbn());
+
+            if(posicion != -1){
+                this.libros[posicion]=libroActualizado;
+                modificado=true;
+            }
+        }
+
+        return modificado;
+    }
+
+    /**
+     * Elimina los datos de un libro existente en el array.
+     *
+     * @param libroBorrado libro que se quiere borrar
+     * @return true si lo ha podido borrar, false si no
+     */
+    public boolean borrarLibro(Libro libroBorrado){
+        boolean borrado = false;
+
+        if(libroBorrado!=null){
+            int posicion = buscarPosicionLibro(libroBorrado.getIsbn());
+
+            if(posicion != -1){
+                this.libros[posicion]=null;
+                borrado=true;
+            }
+        }
+
+        return borrado;
+    }
+
 }

@@ -15,6 +15,13 @@ public class Libro {
         this.prestado = prestado;
     }
 
+    public Libro(String isbn, String titulo, String autor) {
+        this.isbn = isbn;
+        this.titulo = titulo;
+        this.autor = autor;
+
+    }
+
     public Libro(String isbn) {
         this.isbn = isbn;
     }
