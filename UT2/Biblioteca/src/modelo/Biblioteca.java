@@ -1,4 +1,4 @@
-package model;
+package modelo;
 
 public class Biblioteca {
     private String nombre;

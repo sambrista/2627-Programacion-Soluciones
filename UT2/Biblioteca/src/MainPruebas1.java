@@ -1,4 +1,4 @@
-import model.*;
+import modelo.*;
 
 public class MainPruebas1 {
     public void main(){
