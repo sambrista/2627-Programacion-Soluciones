@@ -20,6 +20,15 @@ public class Main {
                 case 1:
                     controlador.insertarLibro();
                     break;
+                case 2:
+                    controlador.buscarLibro();
+                    break;
+                case 3:
+                    controlador.listarLibros();
+                    break;
+                case 4:
+                    controlador.modificarLibro();
+                    break;
                 case 0:
                     System.out.println("Hasta pronto");
                     break;

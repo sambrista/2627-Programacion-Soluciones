@@ -56,12 +56,11 @@ public class Libro {
 
     @Override
     public String toString() {
-        return "Libro{" +
-                "isbn='" + isbn + '\'' +
-                ", titulo='" + titulo + '\'' +
-                ", autor='" + autor + '\'' +
-                ", prestado=" + prestado +
-                '}';
+        return  "ISBN='" + isbn + '\'' +
+                ", Titulo='" + titulo + '\'' +
+                ", aAutor='" + autor + '\'' +
+                ", Prestado=" + prestado +
+                '\n';
     }
 
     @Override
